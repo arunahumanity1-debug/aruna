@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" fill="none" role="img" aria-label="Dokumentasi Aksi Tanggap Darurat ARUNA">
+  <defs>
+    <linearGradient id="g1" x1="0" y1="0" x2="1200" y2="750" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#10233E"/>
+      <stop offset="100%" stop-color="#1C3961"/>
+    </linearGradient>
+    <radialGradient id="r1" cx="76%" cy="28%" r="48%">
+      <stop offset="0%" stop-color="#C89434" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#C89434" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid1" width="60" height="60" patternUnits="userSpaceOnUse">
+      <path d="M 60 0 L 0 0 0 60" fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="750" fill="url(#g1)"/>
+  <rect width="1200" height="750" fill="url(#grid1)"/>
+  <rect width="1200" height="750" fill="url(#r1)"/>
+  <g stroke="rgba(226,182,93,0.22)" stroke-width="1.4" fill="none">
+    <path d="M-20 470 Q 320 340 620 440 T 1220 330"/>
+    <path d="M-20 515 Q 340 385 640 485 T 1220 375" stroke-opacity="0.5"/>
+  </g>
+  <g transform="translate(520, 220)">
+    <rect x="0" y="0" width="160" height="160" rx="32" fill="rgba(255,255,255,0.04)" stroke="rgba(200,148,52,0.38)" stroke-width="1.5"/>
+    <path d="M80 42L122 60V88C122 114 104 134 80 142C56 134 38 114 38 88V60L80 42Z" stroke="#E2B65D" stroke-width="2.5" fill="rgba(200,148,52,0.12)"/>
+    <path d="M68 88H92M80 76V100" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
+  </g>
+</svg>

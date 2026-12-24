@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 820" fill="none" role="img" aria-label="Dokumentasi Pemberdayaan Masyarakat ARUNA">
+  <defs>
+    <linearGradient id="g2" x1="0" y1="0" x2="900" y2="820" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0D1E35"/>
+      <stop offset="100%" stop-color="#193357"/>
+    </linearGradient>
+    <radialGradient id="r2" cx="25%" cy="24%" r="55%">
+      <stop offset="0%" stop-color="#C89434" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#C89434" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid2" width="56" height="56" patternUnits="userSpaceOnUse">
+      <path d="M 56 0 L 0 0 0 56" fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="900" height="820" fill="url(#g2)"/>
+  <rect width="900" height="820" fill="url(#grid2)"/>
+  <rect width="900" height="820" fill="url(#r2)"/>
+  <circle cx="450" cy="315" r="145" stroke="rgba(255,255,255,0.08)" stroke-dasharray="4 6"/>
+  <circle cx="450" cy="315" r="92" fill="rgba(200,148,52,0.1)" stroke="rgba(200,148,52,0.45)" stroke-width="1.5"/>
+  <g stroke="#E2B65D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <circle cx="450" cy="290" r="14"/>
+    <path d="M422 336C422 320 434 312 450 312C466 312 478 320 478 336"/>
+    <circle cx="412" cy="304" r="9" stroke="#FFFFFF" stroke-opacity="0.75"/>
+    <circle cx="488" cy="304" r="9" stroke="#FFFFFF" stroke-opacity="0.75"/>
+  </g>
+</svg>

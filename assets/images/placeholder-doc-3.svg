@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 680" fill="none" role="img" aria-label="Dokumentasi Pendidikan & Masa Depan ARUNA">
+  <defs>
+    <linearGradient id="g3" x1="0" y1="0" x2="1100" y2="680" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#132949"/>
+      <stop offset="100%" stop-color="#0B182B"/>
+    </linearGradient>
+    <radialGradient id="r3" cx="50%" cy="34%" r="48%">
+      <stop offset="0%" stop-color="#C89434" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#C89434" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid3" width="56" height="56" patternUnits="userSpaceOnUse">
+      <path d="M 56 0 L 0 0 0 56" fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1100" height="680" fill="url(#g3)"/>
+  <rect width="1100" height="680" fill="url(#grid3)"/>
+  <rect width="1100" height="680" fill="url(#r3)"/>
+  <g transform="translate(476, 194)">
+    <rect width="148" height="148" rx="28" fill="rgba(255,255,255,0.04)" stroke="rgba(200,148,52,0.38)" stroke-width="1.5"/>
+    <path d="M40 54C56 48 68 50 74 58C80 50 92 48 108 54V102C92 96 80 98 74 106C68 98 56 96 40 102V54Z" stroke="#E2B65D" stroke-width="2.4" fill="rgba(200,148,52,0.12)" stroke-linejoin="round"/>
+    <path d="M74 58V106" stroke="#FFFFFF" stroke-width="2"/>
+  </g>
+</svg>

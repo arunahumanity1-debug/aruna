@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ARUNA • Aksi Relawan Untuk Nurani | Daerah Istimewa Yogyakarta</title>
+  <meta
+    name="description"
+    content="ARUNA (Aksi Relawan Untuk Nurani) adalah organisasi kerelawanan independen berbasis pemuda dan mahasiswa di Daerah Istimewa Yogyakarta yang berdedikasi pada aksi kemanusiaan, tanggap kebencanaan, dan pemberdayaan sosial secara terukur dan akuntabel."
+  />
+  <meta name="theme-color" content="#0B182B" />
+
+  <link rel="icon" type="image/png" href="assets/images/favicon-aruna.png" />
+  <link rel="apple-touch-icon" href="assets/images/favicon-aruna.png" />
+
+  <link rel="preload" as="image" href="assets/images/bg-aruna.jpg" />
+  <link rel="preload" as="image" href="assets/images/icon-aruna.png" />
+  <link rel="preload" as="image" href="assets/images/icon-aruna-glass.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- GSAP 3 for 60fps Full-Screen Slide Transitions -->
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+  <link rel="stylesheet" href="css/styles.css?v=33" />
+</head>
+<body>
+  <!-- Fixed GPU-Only Atmospheric Stage (Page 1 @bg-aruna -> Page 2+ Deep Navy) -->
+  <div class="atmosphere-stage atmo-page-1" id="atmosphere-stage" data-active-page="1" aria-hidden="true">
+    <div class="atmo-sky" id="atmo-sky">
+      <video
+        class="atmo-sky__video is-active"
+        id="atmo-sky-video-a"
+        autoplay
+        muted
+        playsinline
+        preload="auto"
+        poster="assets/images/bg-aruna.jpg"
+        aria-hidden="true"
+      >
+        <source src="animated-bg.mp4" type="video/mp4" />
+      </video>
+      <video
+        class="atmo-sky__video"
+        id="atmo-sky-video-b"
+        muted
+        playsinline
+        preload="auto"
+        poster="assets/images/bg-aruna.jpg"
+        aria-hidden="true"
+      >
+        <source src="animated-bg.mp4" type="video/mp4" />
+      </video>
+    </div>
+    <div class="atmo-sky-vignette"></div>
+    <div class="atmo-mist" id="atmo-mist"></div>
+    <div class="atmo-depth" id="atmo-depth"></div>
+    <div class="atmo-aura atmo-aura--p2"></div>
+    <div class="atmo-aura atmo-aura--p3"></div>
+    <div class="atmo-aura atmo-aura--p4"></div>
+    <div class="atmo-aura atmo-aura--p5"></div>
+    <div class="atmo-aura atmo-aura--p6"></div>
+  </div>
+
+  <!-- Cinematic 5-Phase Preloader (@template-loading, z-index: 9999) -->
+  <svg width="0" height="0" style="position: absolute;" aria-hidden="true">
+    <defs>
+      <filter id="aruna-glass-refract" x="-15%" y="-15%" width="130%" height="130%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.018 0.032" numOctaves="2" seed="7" result="lensNoise" />
+        <feDisplacementMap in="SourceGraphic" in2="lensNoise" scale="16" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
+  <div class="preloader" id="aruna-preloader" role="presentation" aria-label="Memuat situs ARUNA">
+    <div class="preloader__ambient" aria-hidden="true"></div>
+    <div class="preloader__kinetic-track" aria-hidden="true">
+      <span class="preloader__kinetic-word">ARUNA</span>
+    </div>
+    <div class="preloader__stage">
+      <div class="preloader__icon-shell">
+        <img src="assets/images/icon-aruna.png" alt="Logo Resmi ARUNA" class="preloader__icon-color" width="76" height="76" />
+        <div class="preloader__lens-mask" aria-hidden="true">
+          <span class="preloader__refract-word">ARUNA</span>
+        </div>
+        <img src="assets/images/icon-aruna-glass.png" alt="" class="preloader__icon-glass" aria-hidden="true" />
+        <div class="preloader__glass-sheen" aria-hidden="true"></div>
+      </div>
+      <div class="preloader__wordmark-wrap">
+        <div class="preloader__wordmark-inner">
+          <span class="preloader__title">ARUNA</span>
+          <span class="preloader__tagline">Aksi Relawan Untuk Nurani</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <a href="#konten-utama" class="skip-link">Langsung ke konten utama</a>
+
+  <!-- Ultra-Minimal Floating Navigation Bar -->
+  <header class="site-header" id="site-header">
+    <div class="nav-container nav-bar">
+      <a href="#beranda" class="nav-brand nav-brand--collapsible" id="nav-brand-trigger" data-admin-trigger data-goto-page="1" aria-label="ARUNA • Halaman 01">
+        <span class="nav-logo-badge">
+          <img src="assets/images/icon-aruna.png" alt="Logo Resmi ARUNA" width="32" height="32" />
+        </span>
+        <span class="nav-brand-name">ARUNA</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navigasi utama">
+        <a href="#tentang" class="nav-link" data-goto-page="2">Tentang</a>
+        <a href="#program" class="nav-link" data-goto-page="3">Program</a>
+        <a href="#roadmap" class="nav-link" data-goto-page="4">Roadmap</a>
+        <a href="#transparansi" class="nav-link" data-goto-page="5">Transparansi</a>
+        <a href="#kemitraan" class="nav-link" data-goto-page="6">Kolaborasi</a>
+        <button type="button" class="nav-link nav-link--donate" data-modal-open="donate-modal">Donasi</button>
+      </nav>
+
+      <button type="button" class="mobile-menu-btn" id="mobile-menu-open" aria-label="Buka menu navigasi" aria-controls="mobile-drawer" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="4" y1="8" x2="20" y2="8"></line>
+          <line x1="4" y1="16" x2="20" y2="16"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Right-Edge Vertical Page Indicator (01 / 06 + Dots) -->
+  <nav class="page-rail" id="page-rail" aria-label="Indikator halaman">
+    <div class="page-rail__counter" aria-live="polite">
+      <strong id="page-rail-current">01</strong> / 06
+    </div>
+    <div class="page-rail__dots">
+      <button type="button" class="page-rail__dot is-active" data-goto-page="1" aria-label="Halaman 01: Beranda" aria-current="page">
+        <span class="page-rail__tooltip">01 • Beranda</span>
+      </button>
+      <button type="button" class="page-rail__dot" data-goto-page="2" aria-label="Halaman 02: Filosofi, Visi & Misi">
+        <span class="page-rail__tooltip">02 • Filosofi &amp; Misi</span>
+      </button>
+      <button type="button" class="page-rail__dot" data-goto-page="3" aria-label="Halaman 03: 5 Program Utama">
+        <span class="page-rail__tooltip">03 • 5 Program</span>
+      </button>
+      <button type="button" class="page-rail__dot" data-goto-page="4" aria-label="Halaman 04: Roadmap 3 Fase">
+        <span class="page-rail__tooltip">04 • Roadmap</span>
+      </button>
+      <button type="button" class="page-rail__dot" data-goto-page="5" aria-label="Halaman 05: Tata Kelola & Transparansi">
+        <span class="page-rail__tooltip">05 • Transparansi</span>
+      </button>
+      <button type="button" class="page-rail__dot" data-goto-page="6" aria-label="Halaman 06: Struktur & Kolaborasi">
+        <span class="page-rail__tooltip">06 • Struktur &amp; Kolaborasi</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer-backdrop" id="mobile-drawer-backdrop"></div>
+  <aside class="mobile-drawer" id="mobile-drawer" aria-label="Menu navigasi seluler" aria-hidden="true">
+    <div class="mobile-drawer__head">
+      <div class="nav-brand">
+        <span class="nav-logo-badge"><img src="assets/images/icon-aruna.png" alt="Logo Resmi ARUNA" width="28" height="28" /></span>
+        <span class="nav-brand-name">ARUNA</span>
+      </div>
+      <button type="button" class="mobile-drawer__close" id="mobile-menu-close" aria-label="Tutup menu">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <nav class="mobile-drawer__nav">
+      <a href="#beranda" class="mobile-drawer__link" data-goto-page="1"><span>Beranda</span><span class="ch-idx">01</span></a>
+      <a href="#tentang" class="mobile-drawer__link" data-goto-page="2"><span>Filosofi, Visi &amp; Misi</span><span class="ch-idx">02</span></a>
+      <a href="#program" class="mobile-drawer__link" data-goto-page="3"><span>5 Program Utama</span><span class="ch-idx">03</span></a>
+      <a href="#roadmap" class="mobile-drawer__link" data-goto-page="4"><span>Roadmap 3 Fase</span><span class="ch-idx">04</span></a>
+      <a href="#transparansi" class="mobile-drawer__link" data-goto-page="5"><span>Tata Kelola &amp; Transparansi</span><span class="ch-idx">05</span></a>
+      <a href="#kemitraan" class="mobile-drawer__link" data-goto-page="6"><span>Struktur &amp; Kolaborasi</span><span class="ch-idx">06</span></a>
+      <button type="button" class="mobile-drawer__link mobile-drawer__link--donate" data-modal-open="donate-modal"><span>Donasi</span><span class="ch-idx" aria-hidden="true">↗</span></button>
+    </nav>
+    <div class="mobile-drawer__foot">
+      <a href="#transparansi" class="pill-btn pill-btn--ghost" data-goto-page="5" style="width: 100%;">Portal Transparansi</a>
+    </div>
+  </aside>
+
+  <!-- ======================================================================
+       FULL-SCREEN SLIDE DECK (100vw × 100dvh, 1 Screen = 1 Page)
+       ====================================================================== -->
+  <main class="deck-viewport" id="konten-utama">
+    <!-- PAGE 01 / HERO (ABOVE THE CLOUDS) -->
+    <section class="slide is-active" id="beranda" data-page="1" aria-label="Halaman 01: Beranda">
+      <div class="slide__canvas slide__canvas--hero">
+        <div class="hero-watermark" id="hero-watermark" aria-hidden="true">ARUNA</div>
+        <div class="container hero-content">
+          <div class="hero-brand-lockup" id="hero-brand-trigger" data-admin-trigger data-stagger aria-label="ARUNA • Aksi Relawan Untuk Nurani">
+            <img src="assets/images/icon-aruna.png" alt="Logo Resmi ARUNA" class="hero-brand-emblem" width="76" height="76" />
+          </div>
+
+          <div class="hero-headline-slot" data-stagger>
+            <h1 class="ed-display hero-headline" id="hero-quote">
+              Kebaikan tidak berhenti karena <em>keterbatasan.</em> Ia tumbuh karena <em>kepedulian.</em>
+            </h1>
+          </div>
+
+          <p class="hero-subheadline" id="cms-hero-subheadline" data-stagger>
+            Gerakan relawan muda di Yogyakarta untuk aksi sosial, tanggap bencana, dan donasi transparan.
+          </p>
+        </div>
+
+        <button type="button" class="hero-scroll-cue" data-goto-page="2" aria-label="Lanjut ke Halaman 02: Filosofi, Visi & Misi">
+          <span>Scroll</span>
+          <span class="hero-scroll-line" aria-hidden="true"></span>
+        </button>
+      </div>
+    </section>
+
+    <!-- PAGE 02 / FILOSOFI, VISI & 4 MISI UTAMA (1 Clickable Card -> Staggered Expandable Visi & Misi) -->
+    <section class="slide" id="tentang" data-page="2" aria-label="Halaman 02: Filosofi, Visi & Misi">
+      <div class="slide__canvas">
+        <div class="container about-stack">
+          <div
+            class="philosophy-card"
+            id="about-philosophy-card"
+            role="button"
+            tabindex="0"
+            aria-expanded="false"
+            aria-controls="about-expandable"
+            data-stagger
+          >
+            <span class="chapter-meta">
+              <span class="chapter-meta__num">02</span>
+              <span class="chapter-meta__sep" aria-hidden="true">/</span>
+              <span id="cms-about-label">Filosofi, Visi &amp; Misi • D.I. Yogyakarta</span>
+            </span>
+
+            <p class="ed-display philosophy-quote" id="cms-about-philosophy">
+              “Seperti <em>cahaya fajar</em> yang menembus awan, ARUNA hadir membawa harapan baru bagi sesama lewat kebaikan yang <em>nyata, tulus, dan terbuka.</em>”
+            </p>
+
+            <div class="philosophy-card__foot">
+              <span class="philosophy-attrib" id="cms-about-attrib">ARUNA • Aksi Relawan Untuk Nurani</span>
+              <span class="about-toggle-cue">
+                <span id="about-toggle-label">Klik untuk lihat Visi &amp; Misi</span>
+                <svg class="about-toggle-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </div>
+          </div>
+
+          <div class="about-expandable" id="about-expandable" aria-hidden="true">
+            <div class="about-expandable__inner">
+              <div class="vision-row">
+                <span class="vision-label" id="cms-about-vision-label">Visi Resmi</span>
+                <p class="ed-display vision-statement" id="cms-about-vision">
+                  “Menjadi <em class="ed-serif--gold">fajar harapan</em> bagi sesama melalui gerakan kemanusiaan yang tanggap, tulus, dan berkelanjutan.”
+                </p>
+              </div>
+
+              <div class="missions-editorial" id="cms-missions-grid" aria-label="Empat Misi Utama ARUNA">
+                <article class="mission-col">
+                  <div class="card-icon-row">
+                    <span class="ed-icon-badge"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" fill="currentColor" fill-opacity="0.14"/></svg></span>
+                    <span class="mission-num">01 / MISI</span>
+                  </div>
+                  <h3>Ruang Empati</h3>
+                  <p>Ruang aman dan hangat tempat setiap orang didengar dan dihargai.</p>
+                </article>
+                <article class="mission-col">
+                  <div class="card-icon-row">
+                    <span class="ed-icon-badge"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity="0.10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" fill="currentColor" fill-opacity="0.24"/></svg></span>
+                    <span class="mission-num">02 / MISI</span>
+                  </div>
+                  <h3>Aksi Nyata</h3>
+                  <p>Bantuan lapangan yang dicek langsung agar benar-benar tepat sasaran.</p>
+                </article>
+                <article class="mission-col">
+                  <div class="card-icon-row">
+                    <span class="ed-icon-badge"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4" fill="currentColor" fill-opacity="0.16"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+                    <span class="mission-num">03 / MISI</span>
+                  </div>
+                  <h3>Solidaritas Kebersamaan</h3>
+                  <p>Merangkul semua kalangan untuk memperkuat gotong royong di Yogyakarta.</p>
+                </article>
+                <article class="mission-col">
+                  <div class="card-icon-row">
+                    <span class="ed-icon-badge"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v4"/><path d="m4.93 10.93 1.41 1.41"/><path d="M2 18h20"/><path d="m17.66 12.34 1.41-1.41"/><path d="M16 18a4 4 0 0 0-8 0" fill="currentColor" fill-opacity="0.22"/></svg></span>
+                    <span class="mission-num">04 / MISI</span>
+                  </div>
+                  <h3>Perubahan Berkelanjutan</h3>
+                  <p>Gerakan kebaikan yang rapi, konsisten, dan berdampak jangka panjang.</p>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 03 / 5 PROGRAM UTAMA (Progressive Disclosure: 5 Scannable Cards + Detail Modal) -->
+    <section class="slide" id="program" data-page="3" aria-label="Halaman 03: 5 Program Utama">
+      <div class="slide__canvas">
+        <div class="container">
+          <div class="section-heading-row" data-stagger>
+            <div>
+              <span class="chapter-meta">
+                <span class="chapter-meta__num">03</span>
+                <span class="chapter-meta__sep" aria-hidden="true">/</span>
+                <span id="cms-programs-label">Program &amp; Bidang Aksi</span>
+              </span>
+              <h2 class="ed-display section-h2" id="cms-programs-heading">Lima inisiatif utama untuk dampak yang <em>nyata.</em></h2>
+            </div>
+            <p class="section-aside" id="cms-programs-aside">
+              Klik program untuk melihat target, penerima manfaat, dan cara ikut membantu.
+            </p>
+          </div>
+
+          <div class="program-cards-grid" id="cms-program-cards" aria-label="Lima program utama ARUNA">
+            <button type="button" class="program-card" data-prog-idx="0" data-stagger aria-haspopup="dialog" aria-controls="program-modal">
+              <div class="program-card__head">
+                <span class="ed-icon-badge ed-icon-badge--lg"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/><path d="M19 3v4"/><path d="M21 5h-4"/></svg></span>
+                <span class="program-card__num">01</span>
+              </div>
+              <div class="program-card__body">
+                <h3 class="program-card__title">Berbagi Ramadan</h3>
+                <p class="program-card__tagline">Paket berbuka bergizi dan sembako bagi warga membutuhkan di Yogyakarta.</p>
+              </div>
+              <span class="program-card__cue">Lihat Detail <span aria-hidden="true">→</span></span>
+            </button>
+
+            <button type="button" class="program-card" data-prog-idx="1" data-stagger aria-haspopup="dialog" aria-controls="program-modal">
+              <div class="program-card__head">
+                <span class="ed-icon-badge ed-icon-badge--lg"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 9.4 7.55 4.24"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.29 7 12 12 20.71 7"/><line x1="12" y1="22" x2="12" y2="12"/></svg></span>
+                <span class="program-card__num">02</span>
+              </div>
+              <div class="program-card__body">
+                <h3 class="program-card__title">Sembako &amp; Jumat Berkah</h3>
+                <p class="program-card__tagline">Berbagi makan dan pangan pokok rutin di titik terverifikasi DIY.</p>
+              </div>
+              <span class="program-card__cue">Lihat Detail <span aria-hidden="true">→</span></span>
+            </button>
+
+            <button type="button" class="program-card" data-prog-idx="2" data-stagger aria-haspopup="dialog" aria-controls="program-modal">
+              <div class="program-card__head">
+                <span class="ed-icon-badge ed-icon-badge--lg"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg></span>
+                <span class="program-card__num">03</span>
+              </div>
+              <div class="program-card__body">
+                <h3 class="program-card__title">Tanggap Kemanusiaan &amp; Kebencanaan</h3>
+                <p class="program-card__tagline">Gerak cepat logistik darurat saat musibah melanda warga sekitar.</p>
+              </div>
+              <span class="program-card__cue">Lihat Detail <span aria-hidden="true">→</span></span>
+            </button>
+
+            <button type="button" class="program-card" data-prog-idx="3" data-stagger aria-haspopup="dialog" aria-controls="program-modal">
+              <div class="program-card__head">
+                <span class="ed-icon-badge ed-icon-badge--lg"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z"/></svg></span>
+                <span class="program-card__num">04</span>
+              </div>
+              <div class="program-card__body">
+                <h3 class="program-card__title">Beyond Volunteering</h3>
+                <p class="program-card__tagline">Ruang belajar anak muda mengasah empati, kepemimpinan, dan kerja lapangan.</p>
+              </div>
+              <span class="program-card__cue">Lihat Detail <span aria-hidden="true">→</span></span>
+            </button>
+
+            <button type="button" class="program-card" data-prog-idx="4" data-stagger aria-haspopup="dialog" aria-controls="program-modal">
+              <div class="program-card__head">
+                <span class="ed-icon-badge ed-icon-badge--lg"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg></span>
+                <span class="program-card__num">05</span>
+              </div>
+              <div class="program-card__body">
+                <h3 class="program-card__title">Podcast &amp; Edukasi Kemanusiaan</h3>
+                <p class="program-card__tagline">Obrolan ringan seputar kisah relawan, isu sosial, dan empati sehari-hari.</p>
+              </div>
+              <span class="program-card__cue">Lihat Detail <span aria-hidden="true">→</span></span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 04 / ROADMAP 3 FASE (DES 2026 – RAMADAN 2027) -->
+    <section class="slide" id="roadmap" data-page="4" aria-label="Halaman 04: Roadmap 3 Fase">
+      <div class="slide__canvas">
+        <div class="container">
+          <div class="section-heading-row" data-stagger>
+            <div>
+              <span class="chapter-meta">
+                <span class="chapter-meta__num">04</span>
+                <span class="chapter-meta__sep" aria-hidden="true">/</span>
+                <span id="cms-roadmap-label">Peta Jalan • Des 2026 – Ramadan 2027</span>
+              </span>
+              <h2 class="ed-display section-h2" id="cms-roadmap-heading">Tiga fase kerja yang <em>terencana</em> &amp; <em>terukur.</em></h2>
+            </div>
+            <p class="section-aside" id="cms-roadmap-aside">
+              Tiga tahap sederhana dari persiapan sistem hingga laporan nota terbuka.
+            </p>
+          </div>
+
+          <div class="roadmap-stepper" id="cms-roadmap-timeline">
+            <article class="roadmap-step is-highlighted" tabindex="0" data-stagger>
+              <div class="roadmap-step__track" aria-hidden="true">
+                <span class="roadmap-node">1</span>
+                <span class="roadmap-connector"></span>
+              </div>
+              <div class="roadmap-card">
+                <div class="roadmap-card__top">
+                  <div class="roadmap-card__meta">
+                    <span class="phase-badge">FASE 1</span>
+                    <span class="phase-dot" aria-hidden="true">•</span>
+                    <span class="phase-period">Desember 2026</span>
+                  </div>
+                  <span class="ed-icon-badge ed-icon-badge--sm"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2" fill="currentColor" fill-opacity="0.18"/><polyline points="2 12 12 17 22 12"/><polyline points="2 17 12 22 22 17"/></svg></span>
+                </div>
+                <h3>Siapkan Sistem &amp; Edukasi</h3>
+                <p class="roadmap-card__core">
+                  Pondasi transparansi dan edukasi siap sebelum membuka donasi publik.
+                </p>
+                <ul class="roadmap-deliverables">
+                  <li><strong>Rekening Terpisah:</strong> Kas donasi khusus &amp; pencatatan terbuka.</li>
+                  <li><strong>Konten Edukasi:</strong> Kampanye Beyond Volunteering di medsos.</li>
+                  <li><strong>Podcast Perdana:</strong> Obrolan empati &amp; kisah relawan ARUNA.</li>
+                </ul>
+                <button type="button" class="roadmap-detail-cue" data-roadmap-detail="0" aria-haspopup="dialog" aria-controls="roadmap-modal">
+                  Lihat detail <span aria-hidden="true">→</span>
+                </button>
+              </div>
+            </article>
+
+            <article class="roadmap-step" tabindex="0" data-stagger>
+              <div class="roadmap-step__track" aria-hidden="true">
+                <span class="roadmap-node">2</span>
+                <span class="roadmap-connector"></span>
+              </div>
+              <div class="roadmap-card">
+                <div class="roadmap-card__top">
+                  <div class="roadmap-card__meta">
+                    <span class="phase-badge">FASE 2</span>
+                    <span class="phase-dot" aria-hidden="true">•</span>
+                    <span class="phase-period">Januari 2027</span>
+                  </div>
+                  <span class="ed-icon-badge ed-icon-badge--sm"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" fill="currentColor" fill-opacity="0.14"/><circle cx="12" cy="10" r="3" fill="currentColor" fill-opacity="0.24"/></svg></span>
+                </div>
+                <h3>Cek Lapangan &amp; Aksi Awal</h3>
+                <p class="roadmap-card__core">
+                  Buktikan kesiapan tim lewat survei langsung dan aksi perdana.
+                </p>
+                <ul class="roadmap-deliverables">
+                  <li><strong>Survei Lokasi:</strong> Verifikasi panti &amp; warga rentan di DIY.</li>
+                  <li><strong>Aksi Pemanasan:</strong> Jumat Berkah &amp; santunan dana mandiri.</li>
+                  <li><strong>Laporan Awal:</strong> Rilis dokumentasi &amp; penjajakan mitra.</li>
+                </ul>
+                <button type="button" class="roadmap-detail-cue" data-roadmap-detail="1" aria-haspopup="dialog" aria-controls="roadmap-modal">
+                  Lihat detail <span aria-hidden="true">→</span>
+                </button>
+              </div>
+            </article>
+
+            <article class="roadmap-step" tabindex="0" data-stagger>
+              <div class="roadmap-step__track" aria-hidden="true">
+                <span class="roadmap-node">3</span>
+                <span class="roadmap-connector roadmap-connector--end"></span>
+              </div>
+              <div class="roadmap-card">
+                <div class="roadmap-card__top">
+                  <div class="roadmap-card__meta">
+                    <span class="phase-badge">FASE 3</span>
+                    <span class="phase-dot" aria-hidden="true">•</span>
+                    <span class="phase-period">Februari – Ramadan 2027</span>
+                  </div>
+                  <span class="ed-icon-badge ed-icon-badge--sm"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z" fill="currentColor" fill-opacity="0.16"/></svg></span>
+                </div>
+                <h3>Berbagi Ramadan &amp; LPJ</h3>
+                <p class="roadmap-card__core">
+                  Salurkan amanah tepat sasaran dan tutup dengan laporan terbuka.
+                </p>
+                <ul class="roadmap-deliverables">
+                  <li><strong>Donasi Terbuka:</strong> Mulai Rp25.000/paket dengan update rutin.</li>
+                  <li><strong>Distribusi Akbar:</strong> 600 paket berbuka, 70 sembako &amp; AMERTA.</li>
+                  <li><strong>Laporan H+14:</strong> LPJ lengkap beserta bukti nota belanja.</li>
+                </ul>
+                <button type="button" class="roadmap-detail-cue" data-roadmap-detail="2" aria-haspopup="dialog" aria-controls="roadmap-modal">
+                  Lihat detail <span aria-hidden="true">→</span>
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 05 / TATA KELOLA & TRANSPARANSI KEUANGAN -->
+    <section class="slide" id="transparansi" data-page="5" aria-label="Halaman 05: Tata Kelola & Transparansi Keuangan">
+      <div class="slide__canvas">
+        <div class="container">
+          <div class="trans-header" data-stagger>
+            <span class="chapter-meta">
+              <span class="chapter-meta__num">05</span>
+              <span class="chapter-meta__sep" aria-hidden="true">/</span>
+              <span id="cms-trans-label">Tata Kelola &amp; Transparansi Keuangan</span>
+            </span>
+            <h2 class="ed-display section-h2" id="cms-trans-heading">Amanah dijaga lewat <em>keterbukaan</em> penuh.</h2>
+          </div>
+
+          <div class="governance-pillars" id="cms-trans-pillars">
+            <article class="gov-pillar" data-stagger>
+              <div class="card-icon-row card-icon-row--sm">
+                <span class="ed-icon-badge ed-icon-badge--sm"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><rect x="9.5" y="11" width="5" height="4" rx="1"/><path d="M10.5 11V9.5a1.5 1.5 0 0 1 3 0V11"/></svg></span>
+                <span class="mission-num">01 / KEPATUHAN</span>
+              </div>
+              <h3>Segregasi Keuangan Total</h3>
+              <p>Dana publik terpisah mutlak dari rekening pribadi dan kas internal.</p>
+            </article>
+            <article class="gov-pillar" data-stagger>
+              <div class="card-icon-row card-icon-row--sm">
+                <span class="ed-icon-badge ed-icon-badge--sm"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="2.8"/></svg></span>
+                <span class="mission-num">02 / KETERBUKAAN</span>
+              </div>
+              <h3>Transparansi Real-Time</h3>
+              <p>Arus donasi dan penyaluran tercatat terbuka dan bisa dicek langsung.</p>
+            </article>
+            <article class="gov-pillar" data-stagger>
+              <div class="card-icon-row card-icon-row--sm">
+                <span class="ed-icon-badge ed-icon-badge--sm"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><path d="m9 15 2 2 4-4"/></svg></span>
+                <span class="mission-num">03 / PERTANGGUNGJAWABAN</span>
+              </div>
+              <h3>LPJ Siap Audit (H+14)</h3>
+              <p>Laporan resmi lengkap dengan nota belanja terbit maksimal H+14.</p>
+            </article>
+          </div>
+
+          <div class="allocation-panel" data-stagger aria-label="Proporsi Alokasi Dana Ramadan ARUNA">
+            <div class="allocation-top">
+              <div>
+                <div class="allocation-eyebrow-row">
+                  <span class="mission-num" id="cms-alloc-eyebrow">ALOKASI DANA RAMADAN 2027</span>
+                  <span class="sheets-live-badge" id="sheets-live-badge" hidden>
+                    <span class="sheets-live-dot" aria-hidden="true"></span>
+                    <span id="sheets-live-time">Terakhir diperbarui: baru saja</span>
+                  </span>
+                </div>
+                <h3 class="ed-display" id="cms-alloc-heading">81,4% Disalurkan Langsung ke <em>Penerima Manfaat.</em></h3>
+              </div>
+              <div class="allocation-actions">
+                <a href="https://docs.google.com/spreadsheets/d/1odK8_ioraJtdzzVELwr-x5ElrBdt7E2De8a7qbX81NI/edit?usp=sharing" data-transparency-link target="_blank" rel="noopener noreferrer" class="pill-btn pill-btn--gold pill-btn--sm">
+                  <span id="cms-portal-label">Portal Transparansi Kas</span>
+                  <svg class="arrow-diag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="7" y1="17" x2="17" y2="7"></line>
+                    <polyline points="7 7 17 7 17 17"></polyline>
+                  </svg>
+                </a>
+                <button type="button" class="pill-btn pill-btn--ghost pill-btn--sm" id="btn-open-mutasi" data-modal-open="mutasi-modal">
+                  <span>Lihat Mutasi Donasi Publik</span>
+                </button>
+                <button type="button" class="pill-btn pill-btn--ghost pill-btn--sm" data-modal-open="audit-modal">
+                  <span id="cms-lpj-label">Struktur LPJ H+14</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Zone 1: Real-Time Funding Progress (Actual Collected vs Target) -->
+            <div class="sheets-funding-block" id="sheets-summary-strip">
+              <div class="sheets-summary-strip">
+                <div class="sheets-summary-item">
+                  <div class="sheets-summary-item__top">
+                    <span class="metric-icon metric-icon--in" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/></svg></span>
+                    <span class="sheets-summary-item__label">Total Donasi Terkumpul</span>
+                  </div>
+                  <strong class="sheets-summary-item__val sheets-summary-item__val--in is-status-label" id="sheets-total-masuk">Segera Dibuka</strong>
+                </div>
+                <div class="sheets-summary-item">
+                  <div class="sheets-summary-item__top">
+                    <span class="metric-icon metric-icon--out" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" fill="currentColor" fill-opacity="0.16"/></svg></span>
+                    <span class="sheets-summary-item__label">Total Tersalurkan</span>
+                  </div>
+                  <strong class="sheets-summary-item__val sheets-summary-item__val--out is-status-label" id="sheets-total-keluar">Tahap Persiapan</strong>
+                </div>
+                <div class="sheets-summary-item">
+                  <div class="sheets-summary-item__top">
+                    <span class="metric-icon metric-icon--target" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity="0.10"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg></span>
+                    <span class="sheets-summary-item__label">Target Dana Program</span>
+                  </div>
+                  <strong class="sheets-summary-item__val" id="sheets-target-dana">Rp 27.000.000</strong>
+                </div>
+              </div>
+              <div class="funding-progress">
+                <div class="funding-progress__meta">
+                  <span id="sheets-funding-label">Status Program: <strong class="is-prelaunch">Persiapan &amp; Finalisasi Sistem</strong> (Target Rp 27.000.000)</span>
+                </div>
+                <div class="funding-progress__track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="sheets-funding-bar" aria-label="Progres dana terkumpul saat ini">
+                  <div class="funding-progress__fill" id="sheets-funding-fill" data-alloc-width="0%" style="width: 0%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Zone 2: Planned Budget Split (Unified 100% Stacked Bar + 2x2 Clear Cards) -->
+            <div class="allocation-split-wrap" id="allocation-split-wrap">
+              <div class="allocation-split-label">
+                KE MANA DONASIMU DIALOKASIKAN? <span>(RENCANA PEMBAGIAN 100% TARGET DANA)</span>
+              </div>
+
+              <div class="alloc-stacked-bar" id="cms-alloc-stacked-bar" role="img" aria-label="Proporsi pembagian 100% target dana: 55,5% Buka Puasa, 25,9% Sembako, 9,3% Operasional, 9,3% Dokumentasi">
+                <div class="alloc-seg alloc-seg--gold" data-alloc-idx="0" data-alloc-width="55.5%" style="width: 0%;" title="Paket Buka Puasa Bergizi: 55,5%"></div>
+                <div class="alloc-seg alloc-seg--ivory" data-alloc-idx="1" data-alloc-width="25.9%" style="width: 0%;" title="Paket Sembako Keluarga & Panti: 25,9%"></div>
+                <div class="alloc-seg alloc-seg--forest" data-alloc-idx="2" data-alloc-width="9.3%" style="width: 0%;" title="Ongkos Kirim & Operasional Lapangan: 9,3%"></div>
+                <div class="alloc-seg alloc-seg--terracotta" data-alloc-idx="3" data-alloc-width="9.3%" style="width: 0%;" title="Dokumentasi & Laporan Nota Terbuka: 9,3%"></div>
+              </div>
+
+              <div class="allocation-list" id="cms-alloc-list">
+                <article class="alloc-card" data-alloc-idx="0">
+                  <div class="alloc-card__head">
+                    <div class="alloc-card__title-wrap">
+                      <span class="alloc-dot alloc-dot--gold" aria-hidden="true"></span>
+                      <span class="alloc-item__title">Paket Buka Puasa Bergizi</span>
+                    </div>
+                    <div class="alloc-card__share">
+                      <span class="alloc-item__pct">Porsi 55,5%</span>
+                      <span class="alloc-card__target">• Target Rp 15.000.000</span>
+                    </div>
+                  </div>
+                  <p class="alloc-item__note">600 paket buka puasa bergizi untuk panti, lansia &amp; pekerja harian.</p>
+                </article>
+
+                <article class="alloc-card" data-alloc-idx="1">
+                  <div class="alloc-card__head">
+                    <div class="alloc-card__title-wrap">
+                      <span class="alloc-dot alloc-dot--ivory" aria-hidden="true"></span>
+                      <span class="alloc-item__title">Paket Sembako Keluarga &amp; Panti</span>
+                    </div>
+                    <div class="alloc-card__share">
+                      <span class="alloc-item__pct">Porsi 25,9%</span>
+                      <span class="alloc-card__target">• Target Rp 7.000.000</span>
+                    </div>
+                  </div>
+                  <p class="alloc-item__note">70 paket sembako pokok untuk keluarga rentan terdata di DIY.</p>
+                </article>
+
+                <article class="alloc-card" data-alloc-idx="2">
+                  <div class="alloc-card__head">
+                    <div class="alloc-card__title-wrap">
+                      <span class="alloc-dot alloc-dot--forest" aria-hidden="true"></span>
+                      <span class="alloc-item__title">Ongkos Kirim &amp; Operasional Lapangan</span>
+                    </div>
+                    <div class="alloc-card__share">
+                      <span class="alloc-item__pct">Porsi 9,3%</span>
+                      <span class="alloc-card__target">• Target Rp 2.500.000</span>
+                    </div>
+                  </div>
+                  <p class="alloc-item__note">Survei lokasi, kemasan, transport antar &amp; koordinasi lapangan.</p>
+                </article>
+
+                <article class="alloc-card" data-alloc-idx="3">
+                  <div class="alloc-card__head">
+                    <div class="alloc-card__title-wrap">
+                      <span class="alloc-dot alloc-dot--terracotta" aria-hidden="true"></span>
+                      <span class="alloc-item__title">Dokumentasi &amp; Laporan Nota Terbuka</span>
+                    </div>
+                    <div class="alloc-card__share">
+                      <span class="alloc-item__pct">Porsi 9,3%</span>
+                      <span class="alloc-card__target">• Target Rp 2.500.000</span>
+                    </div>
+                  </div>
+                  <p class="alloc-item__note">Foto penyaluran, laporan publik &amp; bukti nota maksimal H+14.</p>
+                </article>
+              </div>
+            </div>
+
+            <!-- 1-Line Simple Math Footnote -->
+            <p class="alloc-simple-math">
+              Dari setiap <strong>Rp 100.000</strong> donasi: <strong>Rp 81.400</strong> jadi makanan &amp; sembako, <strong>Rp 18.600</strong> untuk antar &amp; nota terbuka.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 06 / STRUKTUR 4 DIVISI, AKSI RELAWAN & DONASI, FOOTER INSTITUSIONAL -->
+    <section class="slide" id="kemitraan" data-page="6" aria-label="Halaman 06: Struktur 4 Divisi, Gabung Relawan, Donasi & Footer">
+      <div class="slide__canvas slide__canvas--closing">
+        <div class="container p6-body">
+          <!-- Zone A / Struktur 4 Divisi ARUNA (Tanpa Nama Pribadi) -->
+          <div class="p6-top-row" data-stagger>
+            <div>
+              <span class="chapter-meta" style="margin-bottom: 0.45rem;">
+                <span class="chapter-meta__num">06</span>
+                <span class="chapter-meta__sep" aria-hidden="true">/</span>
+                <span id="cms-p6-label">Struktur &amp; Kolaborasi</span>
+              </span>
+              <h2 class="ed-display p6-heading" id="cms-p6-heading">
+                Digerakkan oleh empat divisi yang <em>solid</em> dan <em>terukur.</em>
+              </h2>
+            </div>
+            <div class="structure-total">
+              <span class="structure-total__num" id="cms-div-total">20</span>
+              <span class="structure-total__label" id="cms-div-suffix">Relawan Inti Aktif • 4 Divisi</span>
+            </div>
+          </div>
+
+          <div class="divisions-compact" id="cms-divisions-grid" data-stagger>
+            <article class="division-mini">
+              <div class="division-mini__top">
+                <div class="division-mini__count">5 <span>Personel</span></div>
+                <span class="ed-icon-badge ed-icon-badge--sm"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="22" x2="21" y2="22"/><line x1="6" y1="18" x2="6" y2="11"/><line x1="10" y1="18" x2="10" y2="11"/><line x1="14" y1="18" x2="14" y2="11"/><line x1="18" y1="18" x2="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg></span>
+              </div>
+              <h4>Badan Pengurus Harian (BPH)</h4>
+              <p>Mengawal arah gerakan, perizinan resmi, dan tata kelola keuangan.</p>
+            </article>
+            <article class="division-mini">
+              <div class="division-mini__top">
+                <div class="division-mini__count">6 <span>Personel</span></div>
+                <span class="ed-icon-badge ed-icon-badge--sm"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
+              </div>
+              <h4>Divisi Program &amp; Lapangan</h4>
+              <p>Survei penerima manfaat, logistik, dan distribusi bantuan di DIY.</p>
+            </article>
+            <article class="division-mini">
+              <div class="division-mini__top">
+                <div class="division-mini__count">5 <span>Personel</span></div>
+                <span class="ed-icon-badge ed-icon-badge--sm"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m14.31 8 5.74 9.94"/><path d="M9.69 8h11.48"/><path d="m7.38 12 5.74-9.94"/><path d="M9.69 16 3.95 6.06"/><path d="M14.31 16H2.83"/><path d="m16.62 12-5.74 9.94"/></svg></span>
+              </div>
+              <h4>Divisi Media, Kreatif &amp; Branding</h4>
+              <p>Identitas visual, kampanye digital, podcast, dan dokumentasi dampak.</p>
+            </article>
+            <article class="division-mini">
+              <div class="division-mini__top">
+                <div class="division-mini__count">4 <span>Personel</span></div>
+                <span class="ed-icon-badge ed-icon-badge--sm"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8"/><path d="M3.6 15h16.8"/><path d="M11.5 3a17 17 0 0 0 0 18"/><path d="M12.5 3a17 17 0 0 1 0 18"/></svg></span>
+              </div>
+              <h4>Divisi Humas &amp; Fundraising</h4>
+              <p>Layanan donatur, kemitraan CSR/UMKM, dan kolaborasi komunitas.</p>
+            </article>
+          </div>
+
+          <!-- Zone B / Dual Action Callout: Gabung Relawan & Donasi (Icons + 1-2-3 Steps) -->
+          <div class="action-duo" data-stagger>
+            <article class="action-panel action-panel--volunteer">
+              <svg class="action-panel__motif" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+                <circle cx="96" cy="24" r="56" stroke="#86EFAC" stroke-width="1" stroke-dasharray="3 5" />
+                <circle cx="96" cy="24" r="32" stroke="#86EFAC" stroke-width="1" />
+              </svg>
+              <div class="action-panel__copy">
+                <div class="action-panel__top">
+                  <span class="action-icon-badge action-icon-badge--volunteer" aria-hidden="true">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4" fill="currentColor" fill-opacity="0.18"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                  </span>
+                  <span class="action-panel__eyebrow" id="cms-vol-eyebrow">GABUNG RELAWAN</span>
+                </div>
+                <h3 class="action-panel__title" id="cms-vol-title">Bergabung Menjadi Relawan ARUNA</h3>
+                <p class="action-panel__desc" id="cms-vol-desc">
+                  Salurkan energi dan empatimu langsung di lapangan Yogyakarta.
+                </p>
+                <ol class="action-steps" aria-label="Langkah daftar relawan">
+                  <li><span class="action-step__num">1</span>Chat WA</li>
+                  <li class="action-step__arrow" aria-hidden="true">→</li>
+                  <li><span class="action-step__num">2</span>Isi Minat</li>
+                  <li class="action-step__arrow" aria-hidden="true">→</li>
+                  <li><span class="action-step__num">3</span>Turun Aksi</li>
+                </ol>
+              </div>
+              <div class="action-panel__foot">
+                <a
+                  href="https://wa.me/6285645366974?text=Halo%20Pengurus%20ARUNA%20(Aksi%20Relawan%20Untuk%20Nurani)%2C%0A%0ASaya%20tertarik%20untuk%20mendaftar%20dan%20bergabung%20menjadi%20relawan%20ARUNA%20di%20Yogyakarta.%20Berikut%20data%20singkat%20saya%3A%0A%0ANama%3A%20%0ADomisili%20%2F%20Kampus%3A%20%0AMinat%20Peran%20(Lapangan%20%2F%20Media%20%2F%20Humas%20%2F%20Fleksibel)%3A%20%0AAlasan%20singkat%20ingin%20bergabung%3A%20%0A%0AMohon%20info%20alur%20pendaftaran%20dan%20kegiatan%20relawan%20selanjutnya%20ya.%20Terima%20kasih!"
+                  id="cms-volunteer-btn"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="pill-btn pill-btn--ghost action-cta-btn"
+                >
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                  <span id="cms-vol-cta">Daftar Relawan</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </article>
+
+            <article class="action-panel action-panel--donate">
+              <svg class="action-panel__motif" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+                <circle cx="96" cy="24" r="56" stroke="#E8C57B" stroke-width="1" stroke-dasharray="3 5" />
+                <circle cx="96" cy="24" r="32" stroke="#E8C57B" stroke-width="1" />
+              </svg>
+              <div class="action-panel__copy">
+                <div class="action-panel__top">
+                  <span class="action-icon-badge action-icon-badge--donate" aria-hidden="true">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" fill="currentColor" fill-opacity="0.22"/></svg>
+                  </span>
+                  <span class="action-panel__eyebrow action-panel__eyebrow--gold" id="cms-don-eyebrow">DUKUNG DONASI</span>
+                </div>
+                <h3 class="action-panel__title" id="cms-don-title">Salurkan Donasi Terbaikmu</h3>
+                <p class="action-panel__desc" id="cms-don-desc">
+                  Dikelola terpisah, tercatat terbuka, dan disalurkan tepat sasaran.
+                </p>
+                <ol class="action-steps action-steps--gold" aria-label="Langkah berdonasi">
+                  <li><span class="action-step__num">1</span>Pilih Nominal</li>
+                  <li class="action-step__arrow" aria-hidden="true">→</li>
+                  <li><span class="action-step__num">2</span>Transfer</li>
+                  <li class="action-step__arrow" aria-hidden="true">→</li>
+                  <li><span class="action-step__num">3</span>Cek Laporan</li>
+                </ol>
+              </div>
+              <div class="action-panel__foot">
+                <button
+                  type="button"
+                  id="cms-donate-btn"
+                  data-modal-open="donate-modal"
+                  class="pill-btn pill-btn--gold action-cta-btn"
+                >
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                  <span id="cms-don-cta">Donasi Sekarang</span>
+                  <span aria-hidden="true">↗</span>
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Zone C / Compact Institutional Footer -->
+        <footer class="site-footer">
+          <div class="container footer-bar">
+            <div class="footer-bar__left">
+              <a href="#beranda" class="footer-brand" data-goto-page="1" aria-label="Kembali ke Halaman 01">
+                <span class="nav-logo-badge nav-logo-badge--sm">
+                  <img src="assets/images/icon-aruna.png" alt="Logo Resmi ARUNA" width="24" height="24" />
+                </span>
+                <span class="footer-brand__text">
+                  <strong>ARUNA</strong> • <span id="cms-footer-org">Aksi Relawan Untuk Nurani</span> • <span id="cms-footer-loc">D.I. Yogyakarta</span>
+                </span>
+              </a>
+            </div>
+
+            <div class="footer-bar__right">
+              <a href="https://www.instagram.com/arunaforhumanity" data-ig-link target="_blank" rel="noopener noreferrer" class="footer-ig-link" data-ig-text>@arunaforhumanity</a>
+              <span class="footer-sep" aria-hidden="true">•</span>
+              <span class="footer-copy">&copy; <span id="current-year">2026</span> ARUNA</span>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal: Program Detail (Progressive Disclosure from Slide 03) -->
+  <div class="modal-backdrop modal-backdrop--donate" id="program-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="prog-title">
+    <div class="modal-dialog donate-dialog program-dialog">
+      <div class="donate-header">
+        <div class="program-modal__brand">
+          <span class="ed-icon-badge ed-icon-badge--lg" id="prog-modal-icon"></span>
+          <div class="program-modal__meta">
+            <span class="program-modal__num" id="prog-modal-num">01 / PROGRAM</span>
+            <div class="program-stage__badges program-stage__badges--modal">
+              <span class="ed-micro-tag ed-micro-tag--gold" id="prog-cat">Program Unggulan</span>
+              <span class="ed-micro-tag" id="prog-time">Feb – Ramadan 2027</span>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="donate-close" data-modal-close aria-label="Tutup detail program">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="donate-body program-modal__body">
+        <h3 class="ed-display program-stage__title" id="prog-title">Berbagi Ramadan</h3>
+        <p class="program-stage__desc" id="prog-desc"></p>
+        <ul class="program-highlights" id="prog-highlights" aria-label="Poin ringkas program"></ul>
+      </div>
+
+      <div class="donate-footer program-modal__footer">
+        <div class="program-modal__nav">
+          <button type="button" class="mini-circle-btn" id="prog-prev-btn" aria-label="Program sebelumnya">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          </button>
+          <button type="button" class="mini-circle-btn" id="prog-next-btn" aria-label="Program berikutnya">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </button>
+          <button type="button" class="pill-btn pill-btn--ghost donate-footer__close" data-modal-close>Tutup</button>
+        </div>
+        <a href="#donasi" id="prog-cta-btn" class="pill-btn pill-btn--gold pill-btn--sm" data-prog-action="donate">
+          <span id="cms-programs-cta">Dukung Program Ini</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Roadmap Phase Detail (Progressive Disclosure from Slide 04) -->
+  <div class="modal-backdrop modal-backdrop--donate" id="roadmap-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="rm-modal-title">
+    <div class="modal-dialog donate-dialog program-dialog">
+      <div class="donate-header">
+        <div class="program-modal__brand">
+          <span class="ed-icon-badge ed-icon-badge--lg" id="rm-modal-icon"></span>
+          <div class="program-modal__meta">
+            <span class="program-modal__num" id="rm-modal-badge">FASE 1</span>
+            <div class="program-stage__badges program-stage__badges--modal">
+              <span class="ed-micro-tag ed-micro-tag--gold" id="rm-modal-period">Desember 2026</span>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="donate-close" data-modal-close aria-label="Tutup detail fase roadmap">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="donate-body program-modal__body">
+        <h3 class="ed-display program-stage__title" id="rm-modal-title">Siapkan Sistem &amp; Edukasi</h3>
+        <p class="program-stage__desc" id="rm-modal-desc"></p>
+        <ul class="roadmap-deliverables roadmap-deliverables--modal" id="rm-modal-bullets" aria-label="Rincian langkah fase"></ul>
+      </div>
+
+      <div class="donate-footer program-modal__footer">
+        <div class="program-modal__nav">
+          <button type="button" class="mini-circle-btn" id="rm-prev-btn" aria-label="Fase sebelumnya">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          </button>
+          <button type="button" class="mini-circle-btn" id="rm-next-btn" aria-label="Fase berikutnya">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </button>
+          <button type="button" class="pill-btn pill-btn--ghost donate-footer__close" data-modal-close>Tutup</button>
+        </div>
+        <button type="button" id="rm-modal-donate-btn" class="pill-btn pill-btn--gold pill-btn--sm">
+          <span>Ikut Berdonasi</span>
+          <span aria-hidden="true">→</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Struktur LPJ Siap Audit H+14 -->
+  <div class="modal-backdrop" id="audit-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="audit-modal-title">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" data-modal-close aria-label="Tutup ringkasan LPJ">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <span class="mission-num" style="display: block; margin-bottom: 0.45rem;">STANDAR PELAPORAN H+14</span>
+      <h3 id="audit-modal-title" class="ed-display" style="font-size: 1.45rem; margin-bottom: 0.45rem;">
+        Alokasi Dana Ramadan &amp; <em>LPJ Siap Audit</em>
+      </h3>
+      <p style="font-size: 0.84rem; color: var(--ink-secondary);">
+        Setiap realisasi anggaran dicatat terbuka dengan segregasi keuangan penuh, lampiran nota resmi, dan berita acara serah terima maksimal H+14 pascaprogram.
+      </p>
+      <div class="modal-table" id="cms-modal-alloc-table">
+        <div class="modal-table__row"><span>Paket Buka Puasa Bergizi</span><strong>55,5%</strong></div>
+        <div class="modal-table__row"><span>Paket Sembako Keluarga &amp; Panti</span><strong>25,9%</strong></div>
+        <div class="modal-table__row"><span>Ongkos Kirim &amp; Operasional Lapangan</span><strong>9,3%</strong></div>
+        <div class="modal-table__row"><span>Dokumentasi &amp; Laporan Nota Terbuka</span><strong>9,3%</strong></div>
+      </div>
+      <a href="https://docs.google.com/spreadsheets/d/1odK8_ioraJtdzzVELwr-x5ElrBdt7E2De8a7qbX81NI/edit?usp=sharing" data-transparency-link target="_blank" rel="noopener noreferrer" class="pill-btn pill-btn--gold" style="width: 100%;">
+        <span>Akses Portal Transparansi Kas</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Modal: Mutasi Donasi Publik (Live Filtered Donasi & Santunan dari Google Sheets) -->
+  <div class="modal-backdrop modal-backdrop--donate" id="mutasi-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="mutasi-modal-title">
+    <div class="modal-dialog donate-dialog mutasi-dialog">
+      <div class="donate-header">
+        <div class="donate-header__brand">
+          <img src="assets/images/icon-aruna.png" alt="Logo Resmi ARUNA" class="donate-header__logo" width="38" height="38" />
+          <div>
+            <h3 id="mutasi-modal-title" class="donate-header__title">
+              Mutasi Donasi <em>Publik</em>
+            </h3>
+            <p class="donate-header__sub">Catatan khusus kategori Donasi dan Santunan yang terbuka untuk verifikasi publik.</p>
+          </div>
+        </div>
+        <button type="button" class="donate-close" data-modal-close aria-label="Tutup mutasi donasi publik">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="donate-body">
+        <div class="mutasi-summary-grid">
+          <div class="mutasi-stat">
+            <span class="mutasi-stat__label">Total Donasi Masuk</span>
+            <strong class="mutasi-stat__val mutasi-stat__val--in" id="mutasi-modal-masuk">Rp 0</strong>
+          </div>
+          <div class="mutasi-stat">
+            <span class="mutasi-stat__label">Total Tersalurkan</span>
+            <strong class="mutasi-stat__val mutasi-stat__val--out" id="mutasi-modal-keluar">Rp 0</strong>
+          </div>
+          <div class="mutasi-stat">
+            <span class="mutasi-stat__label">Status Sinkronisasi</span>
+            <strong class="mutasi-stat__status" id="mutasi-modal-status">Mode Data Default</strong>
+          </div>
+        </div>
+
+        <div class="mutasi-list" id="mutasi-list">
+          <div class="mutasi-empty">
+            <p class="mutasi-empty__title">Belum ada mutasi publik yang tersinkronisasi saat ini.</p>
+            <p class="mutasi-empty__sub">Setelah terhubung ke Google Sheets resmi ARUNA, seluruh catatan Donasi masuk dan penyaluran Santunan beserta tautan nota akan tampil otomatis di sini.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="donate-footer">
+        <button type="button" class="pill-btn pill-btn--ghost donate-footer__close" data-modal-close>Tutup</button>
+        <a href="https://docs.google.com/spreadsheets/d/1odK8_ioraJtdzzVELwr-x5ElrBdt7E2De8a7qbX81NI/edit?usp=sharing" data-transparency-link target="_blank" rel="noopener noreferrer" class="pill-btn pill-btn--gold pill-btn--sm">
+          <span>Buka Spreadsheet Transparansi</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Executive Donation Flow (Dark Navy Editorial) -->
+  <div class="modal-backdrop modal-backdrop--donate" id="donate-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="donate-modal-title">
+    <div class="modal-dialog donate-dialog">
+      <div class="donate-header">
+        <div class="donate-header__brand">
+          <img src="assets/images/icon-aruna.png" alt="Logo Resmi ARUNA" class="donate-header__logo" width="38" height="38" />
+          <div>
+            <h3 id="donate-modal-title" class="donate-header__title">
+              Ikut Berdonasi bersama <em>ARUNA</em>
+            </h3>
+            <p class="donate-header__sub">Setiap rupiah tercatat terbuka di laporan transparansi publik.</p>
+          </div>
+        </div>
+        <button type="button" class="donate-close" data-modal-close aria-label="Tutup modal donasi">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="donate-body">
+        <!-- 1. Preset Amount Pills -->
+        <div class="donate-section">
+          <span class="donate-eyebrow">PILIH NOMINAL DONASI</span>
+          <div class="donate-presets" role="group" aria-label="Pilihan nominal donasi">
+            <button type="button" class="donate-pill" data-donate-amount="25000">Rp 25.000</button>
+            <button type="button" class="donate-pill is-selected" data-donate-amount="50000" aria-pressed="true">Rp 50.000</button>
+            <button type="button" class="donate-pill" data-donate-amount="150000">Rp 150.000</button>
+            <button type="button" class="donate-pill" data-donate-amount="300000">Rp 300.000</button>
+          </div>
+        </div>
+
+        <!-- 2. Custom Amount Input -->
+        <div class="donate-section">
+          <label class="donate-label" for="donate-custom-input">Atau masukkan nominal bebas</label>
+          <div class="donate-input-wrap">
+            <span class="donate-input-prefix" aria-hidden="true">Rp</span>
+            <input
+              type="text"
+              inputmode="numeric"
+              id="donate-custom-input"
+              class="donate-input"
+              value="50.000"
+              placeholder="Contoh: 50.000"
+              autocomplete="off"
+              aria-label="Nominal donasi bebas dalam rupiah"
+            />
+          </div>
+        </div>
+
+        <!-- 3. Real-Time Itemized Impact Calculator -->
+        <div class="donate-impact" aria-live="polite">
+          <div class="donate-impact__top">
+            <div class="donate-impact__head">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2L14.8 8.6L22 9.3L16.5 14L18.2 21L12 17.3L5.8 21L7.5 14L2 9.3L9.2 8.6L12 2Z"></path>
+              </svg>
+              <span>ESTIMASI DAMPAK KEBAIKAN</span>
+            </div>
+            <span class="donate-csr-badge" id="donate-csr-badge" hidden></span>
+          </div>
+
+          <div class="donate-focus-chips" role="tablist" aria-label="Pilih fokus bantuan donasi">
+            <button type="button" class="donate-focus-chip is-active" role="tab" aria-selected="true" data-donate-focus="auto">Pilihan Terbaik</button>
+            <button type="button" class="donate-focus-chip" role="tab" aria-selected="false" data-donate-focus="berbuka">Buka Puasa</button>
+            <button type="button" class="donate-focus-chip" role="tab" aria-selected="false" data-donate-focus="sembako">Sembako</button>
+            <button type="button" class="donate-focus-chip" role="tab" aria-selected="false" data-donate-focus="belajar">Belajar &amp; Jumat</button>
+          </div>
+
+          <div class="donate-impact__result">
+            <p class="donate-impact__text" id="donate-impact-text">
+              Bisa membantu 2 orang berbuka puasa.
+            </p>
+            <div class="donate-item-chips" id="donate-impact-chips">
+              <span class="donate-item-chip">2 Paket Buka Puasa</span>
+            </div>
+            <p class="donate-impact__alt" id="donate-impact-alt">
+              Atau bisa juga jadi sekitar 1 paket buku &amp; alat tulis ditambah 1 nasi kotak Jumat Berkah.
+            </p>
+          </div>
+
+          <div class="donate-impact__footnote">
+            <p>Untuk program Ramadan, <strong>81,4%</strong> dana langsung jadi makanan dan sembako. Sisanya <strong>18,6%</strong> untuk ongkos antar, dokumentasi, dan laporan nota terbuka. Biaya tim kami ditutup dari kas internal sendiri.</p>
+            <p class="donate-impact__disclaimer">Jumlah paket adalah perkiraan awal; angka pasti mengikuti harga belanja dan nota asli di laporan publik.</p>
+          </div>
+        </div>
+
+        <!-- 4. 2-Column Payment Section -->
+        <div class="donate-pay-grid">
+          <!-- Left Card: Official E-Wallet / Transfer -->
+          <div class="donate-pay-card">
+            <div class="donate-pay-card__top">
+              <span class="donate-method-badge" id="cms-donate-method">DANA</span>
+              <span class="donate-method-sub" id="cms-donate-method-sub">E-Wallet Resmi</span>
+            </div>
+            <div class="donate-account-num" id="cms-donate-display-num">+62 856-4536-6974</div>
+            <div class="donate-account-holder" id="cms-donate-holder">a.n. Kas ARUNA / Bendahara Adam Nafis</div>
+            <button type="button" class="donate-copy-btn" id="donate-copy-btn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span>Salin Nomor</span>
+            </button>
+          </div>
+
+          <!-- Right Card: QRIS Slot (Dynamic Placeholder or CMS Image) -->
+          <div class="donate-qris-card" id="donate-qris-slot">
+            <div class="donate-qris-placeholder" id="donate-qris-placeholder">
+              <div class="donate-qris-icon" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                  <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                  <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                  <path d="M14 14h3v3h-3z"></path>
+                  <path d="M20 14v3h-3"></path>
+                  <path d="M14 20h7"></path>
+                </svg>
+              </div>
+              <strong class="donate-qris-title">QRIS Segera Hadir</strong>
+              <p class="donate-qris-note" id="cms-donate-qris-note">Untuk sementara gunakan kanal DANA resmi di samping.</p>
+            </div>
+            <div class="donate-qris-media" id="donate-qris-media" hidden>
+              <img src="" alt="QRIS Resmi ARUNA" id="donate-qris-img" />
+              <span class="donate-qris-caption">Scan QRIS Resmi ARUNA</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. Modal Footer Actions -->
+      <div class="donate-footer">
+        <button type="button" class="pill-btn pill-btn--ghost donate-footer__close" data-modal-close>Tutup</button>
+        <a
+          href="https://wa.me/6285645366974?text=Halo%20Pengurus%20ARUNA%2C%20saya%20ingin%20mengonfirmasi%20donasi%20sebesar%20Rp%2050.000%20melalui%20DANA.%20Berikut%20bukti%20transfernya."
+          id="donate-wa-btn"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="donate-wa-btn"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+          </svg>
+          <span>Konfirmasi via WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden Admin Login Modal (Triggered via 5 clicks on navbar logo within 2.5s) -->
+  <div class="cms-login-backdrop" id="cms-login-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="cms-login-heading">
+    <div class="cms-login-card">
+      <button type="button" class="modal-close" id="cms-login-close" aria-label="Tutup dialog">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <div class="cms-login-head">
+        <img src="assets/images/icon-aruna.png" alt="ARUNA" width="30" height="30" />
+        <div>
+          <h3 class="cms-login-title" id="cms-login-heading">Akses Pengelola Konten</h3>
+          <p class="cms-login-sub">Masukkan kata sandi otorisasi ARUNA.</p>
+        </div>
+      </div>
+      <form id="cms-login-form" autocomplete="off">
+        <div class="cms-error-msg" id="cms-login-error" role="alert">Kata sandi tidak sesuai. Silakan coba lagi.</div>
+        <div class="cms-field" style="margin-bottom: 1.1rem;">
+          <label class="cms-label" for="cms-password-input">Kata Sandi</label>
+          <input type="password" id="cms-password-input" class="cms-input" placeholder="Masukkan kata sandi..." required autocomplete="current-password" />
+        </div>
+        <button type="submit" class="cms-btn cms-btn--gold" style="width: 100%; padding: 0.7rem;">Buka Panel CMS</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Full-Height Admin CMS Panel (z-index: 10000) -->
+  <section class="cms-panel" id="cms-panel" role="dialog" aria-modal="true" aria-hidden="true" aria-label="ARUNA Admin CMS Panel">
+    <div class="cms-topbar">
+      <div class="cms-topbar__brand">
+        <img src="assets/images/icon-aruna.png" alt="ARUNA" width="28" height="28" />
+        <span class="cms-topbar__title">ARUNA CMS</span>
+        <span class="cms-topbar__badge">Live Editor</span>
+      </div>
+      <div class="cms-topbar__actions">
+        <button type="button" class="cms-btn" id="cms-export-btn">Export JSON</button>
+        <button type="button" class="cms-btn" id="cms-import-btn">Import JSON</button>
+        <input type="file" id="cms-import-file" accept="application/json,.json" style="display: none;" />
+        <button type="button" class="cms-btn cms-btn--danger" id="cms-reset-btn">Reset ke Default</button>
+        <button type="button" class="cms-btn" id="cms-lock-btn">Keluar / Lock Admin</button>
+        <button type="button" class="cms-btn cms-btn--gold" id="cms-save-btn">Simpan &amp; Terapkan</button>
+        <button type="button" class="cms-btn" id="cms-close-btn" aria-label="Tutup Panel CMS">&times;</button>
+      </div>
+    </div>
+
+    <div class="cms-tabs" role="tablist" aria-label="Pilih slide yang akan diedit">
+      <button type="button" class="cms-tab is-active" role="tab" aria-selected="true" data-cms-tab="slide1">Slide 1 • Hero &amp; Quotes</button>
+      <button type="button" class="cms-tab" role="tab" aria-selected="false" data-cms-tab="slide2">Slide 2 • Filosofi &amp; Misi</button>
+      <button type="button" class="cms-tab" role="tab" aria-selected="false" data-cms-tab="slide3">Slide 3 • Program</button>
+      <button type="button" class="cms-tab" role="tab" aria-selected="false" data-cms-tab="slide4">Slide 4 • Roadmap</button>
+      <button type="button" class="cms-tab" role="tab" aria-selected="false" data-cms-tab="slide5">Slide 5 • Transparansi</button>
+      <button type="button" class="cms-tab" role="tab" aria-selected="false" data-cms-tab="slide6">Slide 6 • Divisi, Aksi &amp; Footer</button>
+      <button type="button" class="cms-tab cms-tab--sheets" role="tab" aria-selected="false" data-cms-tab="sheets">Sinkronisasi Google Sheets</button>
+    </div>
+
+    <div class="cms-body">
+      <div class="cms-container" id="cms-editor-root">
+        <div class="cms-pane is-active" data-cms-pane="slide1"></div>
+        <div class="cms-pane" data-cms-pane="slide2"></div>
+        <div class="cms-pane" data-cms-pane="slide3"></div>
+        <div class="cms-pane" data-cms-pane="slide4"></div>
+        <div class="cms-pane" data-cms-pane="slide5"></div>
+        <div class="cms-pane" data-cms-pane="slide6"></div>
+        <div class="cms-pane" data-cms-pane="sheets"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CMS Confirmation Toast -->
+  <div class="cms-toast" id="cms-toast" role="status" aria-live="polite">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E8C57B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="20 6 9 17 4 12"></polyline>
+    </svg>
+    <span id="cms-toast-text">Perubahan disimpan &amp; diterapkan.</span>
+  </div>
+
+  <script src="js/config.js?v=33"></script>
+  <script src="js/cms.js?v=33"></script>
+  <script src="js/main.js?v=33"></script>
+</body>
+</html>
